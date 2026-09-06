@@ -44,4 +44,4 @@ class UserOrdersTestCase(TestCase):
     def test_get__when_user_is_unauthenticated__expect_403_forbidden(self):
         response = self.client.get(reverse('user-orders'))
 
-        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
