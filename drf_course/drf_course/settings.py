@@ -29,6 +29,7 @@ INSTALLED_APPS = [
 
     'rest_framework',
     'silk',
+    'drf_spectacular',
 
     'api'
 ]
@@ -124,4 +125,14 @@ REST_FRAMEWORK = {
         'rest_framework_simplejwt.authentication.JWTAuthentication',
         'rest_framework.authentication.SessionAuthentication',
     ),
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'E-Commerce API',
+    'DESCRIPTION': 'A simple API for products and orders',
+    'VERSION': '1.0.0',
+    'SERVE_INCLUDE_SCHEMA': False,
+    'REDOC_DIST': 'https://cdn.jsdelivr.net/npm/redoc@2',
+    # OTHER SETTINGS
 }
