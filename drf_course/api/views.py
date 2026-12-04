@@ -3,6 +3,7 @@ from rest_framework import generics, permissions
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from api.filters import ProductFilter
 from api.models import Product, Order
 from api.serializers import ProductSerializer, OrderSerializer, ProductInfoSerializer
 
@@ -10,6 +11,7 @@ from api.serializers import ProductSerializer, OrderSerializer, ProductInfoSeria
 class ProductListCreateAPIView(generics.ListCreateAPIView):
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
+    filterset_class = ProductFilter
 
     def get_permissions(self):
         if self.request.method == 'POST':
