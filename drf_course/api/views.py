@@ -1,5 +1,7 @@
 from django.db.models import Max
+from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import generics, permissions
+from rest_framework.filters import SearchFilter, OrderingFilter
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -12,6 +14,14 @@ class ProductListCreateAPIView(generics.ListCreateAPIView):
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
     filterset_class = ProductFilter
+    filter_backends = (
+        DjangoFilterBackend,
+        SearchFilter,
+        OrderingFilter,
+    )
+    search_fields = ('name', 'description')
+    ordering_fields = ('name', 'price', 'stock')
+    ordering = ('name',)
 
     def get_permissions(self):
         if self.request.method == 'POST':
