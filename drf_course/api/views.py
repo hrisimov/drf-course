@@ -5,7 +5,7 @@ from rest_framework.filters import SearchFilter, OrderingFilter
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from api.filters import ProductFilter
+from api.filters import ProductFilter, InStockFilterBackend
 from api.models import Product, Order
 from api.serializers import ProductSerializer, OrderSerializer, ProductInfoSerializer
 
@@ -18,6 +18,7 @@ class ProductListCreateAPIView(generics.ListCreateAPIView):
         DjangoFilterBackend,
         SearchFilter,
         OrderingFilter,
+        InStockFilterBackend,
     )
     search_fields = ('name', 'description')
     ordering_fields = ('name', 'price', 'stock')
