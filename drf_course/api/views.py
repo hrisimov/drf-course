@@ -2,6 +2,7 @@ from django.db.models import Max
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import generics, permissions
 from rest_framework.filters import SearchFilter, OrderingFilter
+from rest_framework.pagination import PageNumberPagination, LimitOffsetPagination
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -23,6 +24,14 @@ class ProductListCreateAPIView(generics.ListCreateAPIView):
     search_fields = ('name', 'description')
     ordering_fields = ('name', 'price', 'stock')
     ordering = ('name',)
+    pagination_class = LimitOffsetPagination
+    pagination_class.default_limit = 3
+    pagination_class.max_limit = 5
+
+    # pagination_class = PageNumberPagination
+    # pagination_class.page_size = 3
+    # pagination_class.page_size_query_param = 'page_size'
+    # pagination_class.max_page_size = 5
 
     def get_permissions(self):
         if self.request.method == 'POST':
